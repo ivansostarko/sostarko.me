@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+<radialGradient id="a" cx="30%" cy="30%" r="60%"><stop offset="0" stop-color="#22d3ee" stop-opacity=".28"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+<radialGradient id="b" cx="80%" cy="70%" r="60%"><stop offset="0" stop-color="#6366f1" stop-opacity=".35"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#1e2738" stroke-width="1"/></pattern>
+</defs>
+<rect width="1200" height="630" fill="#0b0f17"/><rect width="1200" height="630" fill="url(#grid)" opacity=".7"/>
+<rect width="1200" height="630" fill="url(#a)"/><rect width="1200" height="630" fill="url(#b)"/>
+<g transform="translate(96 120) scale(2.4)"><defs><linearGradient id="g" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#g)"/><path d="M42 19.5c-2.6-2.4-6-3.5-10-3.5-6.6 0-11 3.5-11 8.6 0 11.4 22 6.6 22 15.6 0 4.2-4 7.3-10.4 7.3-4.6 0-8.3-1.6-11.1-4.4" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round"/><circle cx="44.5" cy="19" r="3.6" fill="#fff"/><circle cx="19.5" cy="45" r="3.6" fill="#fff"/></g>
+<text x="96" y="380" font-family="Inter, DejaVu Sans, sans-serif" font-size="76" font-weight="800" fill="#e8ecf3" letter-spacing="-2">Ivan Šoštarko</text>
+<text x="96" y="446" font-family="Inter, DejaVu Sans, sans-serif" font-size="34" fill="#c3cad7">Official website · Open-source projects · Open-source games</text>
+<text x="96" y="540" font-family="DejaVu Sans Mono, monospace" font-size="28" fill="#8b93ff">sostarko.me</text>
+</svg>

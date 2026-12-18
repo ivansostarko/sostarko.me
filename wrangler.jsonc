@@ -1,0 +1,45 @@
+{
+  // Cloudflare Workers configuration for sostarko.me
+  // Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sostarko-me",
+  "main": "src/index.js",
+  "compatibility_date": "2025-10-01",
+
+  // Static files (CSS, JS, icons, admin UI, service worker) live in ./public.
+  // The Worker runs first for every request so it can render pages from D1,
+  // add security headers and fall back to static assets.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+
+  // Cloudflare D1 (free tier). Run `make db-create` and paste the printed
+  // database_id below before your first remote deploy.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sostarko-me",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Public, non-secret site settings. Override per environment if needed.
+  "vars": {
+    "SITE_URL": "https://sostarko.me",
+    "SITE_NAME": "Ivan Šoštarko",
+    "SITE_TITLE": "Ivan Šoštarko — Projects, Open Source & Games",
+    "SITE_DESCRIPTION": "Links to Ivan Šoštarko's official website, open-source projects and open-source games — chords and tabs, UAV simulators, real-terrain wargames, encryption and more.",
+    "SITE_TAGLINE": "Technology leader & builder. Official website, open-source projects and games — all in one place.",
+    "GITHUB_REPO": "https://github.com/ivansostarko/sostarko.me"
+  },
+
+  // Uncomment to bind the Worker to your domain (zone must be on Cloudflare).
+  // "routes": [{ "pattern": "sostarko.me", "custom_domain": true }],
+
+  "observability": { "enabled": true }
+}

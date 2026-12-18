@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — sostarko.me</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/assets/theme-init.js?v=1.1.0"></script>
+<link rel="stylesheet" href="/admin/admin.css?v=1.1.0">
+<script src="/admin/admin.js?v=1.1.0" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" title="View site"><img src="/assets/logo.svg" width="28" height="28" alt=""><span>sostarko.me <small>admin</small></span></a>
+  <nav class="topbar-actions" id="session-actions" hidden>
+    <a class="btn ghost" href="/" target="_blank" rel="noopener">View site</a>
+    <button class="btn ghost" type="button" id="btn-password">Password</button>
+    <button class="btn ghost" type="button" id="btn-theme" aria-label="Toggle theme">Theme</button>
+    <button class="btn" type="button" id="btn-logout">Sign out</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <!-- Login -->
+  <section id="view-login" class="login" hidden>
+    <form id="login-form" class="panel login-panel" autocomplete="on">
+      <img src="/assets/logo.svg" width="56" height="56" alt="">
+      <h1>Sign in</h1>
+      <p class="muted" id="login-hint">Enter the admin password.</p>
+      <div class="notice warn" id="no-password" hidden>
+        No admin password is set yet. In the project folder run <code>make password</code>
+        (local) or <code>make password ENV=remote</code> (production), then reload.
+      </div>
+      <input type="text" name="username" value="admin" autocomplete="username" hidden>
+      <label class="field">
+        <span>Password</span>
+        <input type="password" name="password" id="login-password" required autocomplete="current-password" autofocus>
+      </label>
+      <button class="btn primary block" type="submit">Sign in</button>
+      <p class="error" id="login-error" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="view-app" hidden>
+    <nav class="tabs" role="tablist" aria-label="Admin sections">
+      <a class="tab" role="tab" href="#content" id="tab-btn-content" aria-controls="tab-content">Content</a>
+      <a class="tab" role="tab" href="#config" id="tab-btn-config" aria-controls="tab-config">Config</a>
+    </nav>
+
+    <div id="tab-content" role="tabpanel" aria-labelledby="tab-btn-content">
+    <div class="page-head">
+      <div>
+        <h1>Content</h1>
+        <p class="muted">Manage categories and links shown on the one-pager. Changes go live within a minute.</p>
+      </div>
+      <div class="row">
+        <button class="btn" type="button" id="btn-add-category">+ Category</button>
+        <button class="btn primary" type="button" id="btn-add-link">+ Link</button>
+      </div>
+    </div>
+    <div id="board" class="board" aria-live="polite"></div>
+    </div>
+
+    <!-- Config -->
+    <div id="tab-config" role="tabpanel" aria-labelledby="tab-btn-config" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Config</h1>
+          <p class="muted">Site-wide settings. Leave a field empty to turn that integration off. Changes go live within a minute.</p>
+        </div>
+      </div>
+
+      <form id="form-config" class="panel config-panel" novalidate>
+        <div class="config-section">
+          <div class="config-head">
+            <h2>Google Analytics</h2>
+            <span class="badge" id="status-ga">off</span>
+          </div>
+          <label class="field">
+            <span>GA4 measurement ID</span>
+            <input name="ga_measurement_id" placeholder="G-XXXXXXXXXX" autocomplete="off" spellcheck="false" maxlength="22" class="mono">
+          </label>
+          <p class="muted small">Google Analytics → Admin → Data streams → your web stream → <em>Measurement ID</em>.</p>
+        </div>
+
+        <div class="config-section">
+          <div class="config-head">
+            <h2>Microsoft Clarity</h2>
+            <span class="badge" id="status-clarity">off</span>
+          </div>
+          <label class="field">
+            <span>Clarity project ID</span>
+            <input name="clarity_project_id" placeholder="abcd1234ef" autocomplete="off" spellcheck="false" maxlength="20" class="mono">
+          </label>
+          <p class="muted small">clarity.microsoft.com → your project → Settings → Overview → <em>Project ID</em>.</p>
+        </div>
+
+        <div class="config-section">
+          <div class="config-head"><h2>Privacy</h2></div>
+          <label class="check"><input type="checkbox" name="analytics_consent" checked> Ask visitors for consent before loading analytics</label>
+          <p class="muted small">Shows a cookie banner with Accept / Decline and a “Cookie settings” link in the footer. Nothing is loaded until the visitor accepts. Recommended for visitors from the EU (GDPR / ePrivacy).</p>
+        </div>
+
+        <p class="error" data-error role="alert"></p>
+        <div class="config-actions">
+          <button class="btn primary" type="submit">Save config</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- Category dialog -->
+<dialog id="dlg-category" class="dialog">
+  <form method="dialog" id="form-category" novalidate>
+    <h2 id="dlg-category-title">Category</h2>
+    <input type="hidden" name="id">
+    <label class="field"><span>Name *</span><input name="name" required maxlength="80"></label>
+    <label class="field"><span>Slug <small class="muted">(URL anchor — auto from name if empty)</small></span><input name="slug" maxlength="80" pattern="[a-z0-9-]*"></label>
+    <label class="field"><span>Description</span><textarea name="description" rows="2" maxlength="300"></textarea></label>
+    <div class="grid2">
+      <label class="field"><span>Display as</span>
+        <select name="kind">
+          <option value="list">Section of cards</option>
+          <option value="social">Social icons (hero + footer)</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" name="is_visible" checked> Visible on site</label>
+    </div>
+    <p class="error" data-error role="alert"></p>
+    <div class="dialog-actions">
+      <button class="btn ghost" type="button" data-close>Cancel</button>
+      <button class="btn primary" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Link dialog -->
+<dialog id="dlg-link" class="dialog">
+  <form method="dialog" id="form-link" novalidate>
+    <h2 id="dlg-link-title">Link</h2>
+    <input type="hidden" name="id">
+    <div class="grid2">
+      <label class="field"><span>Category *</span><select name="category_id" required></select></label>
+      <label class="field"><span>Icon</span><select name="icon"></select></label>
+    </div>
+    <label class="field"><span>Title *</span><input name="title" required maxlength="120"></label>
+    <label class="field"><span>URL *</span><input name="url" type="url" required maxlength="500" placeholder="https://"></label>
+    <label class="field"><span>GitHub URL</span><input name="github_url" type="url" maxlength="500" placeholder="https://github.com/…"></label>
+    <label class="field"><span>Description <small class="muted" data-count></small></span><textarea name="description" rows="4" maxlength="600"></textarea></label>
+    <label class="field"><span>Tags <small class="muted">(comma separated, max 6)</small></span><input name="tags" maxlength="200" placeholder="Unity, Cesium, Simulator"></label>
+    <label class="check"><input type="checkbox" name="is_visible" checked> Visible on site</label>
+    <p class="error" data-error role="alert"></p>
+    <div class="dialog-actions">
+      <button class="btn ghost" type="button" data-close>Cancel</button>
+      <button class="btn primary" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Password dialog -->
+<dialog id="dlg-password" class="dialog">
+  <form method="dialog" id="form-password" novalidate>
+    <h2>Change password</h2>
+    <p class="muted small">All sessions are signed out after a change.</p>
+    <input type="text" name="username" value="admin" autocomplete="username" hidden>
+    <label class="field"><span>Current password</span><input type="password" name="current" required autocomplete="current-password"></label>
+    <label class="field"><span>New password <small class="muted">(min. 12 characters)</small></span>
+      <div class="input-row">
+        <input type="password" name="password" id="new-password" required minlength="12" autocomplete="new-password">
+        <button class="btn ghost" type="button" id="btn-toggle-pw" aria-label="Show password">Show</button>
+      </div>
+    </label>
+    <div class="row">
+      <button class="btn" type="button" id="btn-generate">Generate strong password</button>
+      <button class="btn ghost" type="button" id="btn-copy" hidden>Copy</button>
+    </div>
+    <p class="notice" id="generated-note" hidden>Generated a 24-character password. Copy it into your password manager before saving.</p>
+    <p class="error" data-error role="alert"></p>
+    <div class="dialog-actions">
+      <button class="btn ghost" type="button" data-close>Cancel</button>
+      <button class="btn primary" type="submit">Change password</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Confirm dialog -->
+<dialog id="dlg-confirm" class="dialog dialog-sm">
+  <form method="dialog">
+    <h2 id="confirm-title">Are you sure?</h2>
+    <p id="confirm-text" class="muted"></p>
+    <div class="dialog-actions">
+      <button class="btn ghost" value="cancel">Cancel</button>
+      <button class="btn danger" value="ok">Delete</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
